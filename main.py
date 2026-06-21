@@ -32,8 +32,8 @@ class MyServer(BaseHTTPRequestHandler):
             self.send_header("Content-type", "text/html")
             with open('contacts.html', 'r', encoding='utf-8') as file:
                 html_content = file.read()
-            self.end_headers() # Завершение формирования заголовков ответа
-            self.wfile.write(bytes(html_content, 'utf-8')) # Тело ответа
+            self.end_headers()
+            self.wfile.write(bytes(html_content, 'utf-8'))
         except Exception as e:
             self.send_error(500, message=f"Internal Server Error: {str(e)}")
 
