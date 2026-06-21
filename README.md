@@ -37,31 +37,20 @@ poetry install
 ```
 ### **Модули:**
 ```
-src/generators
+main
+```
+### **Страницы сайта:**
+```
+index.html
 ```
 ```
-src/masks
+contacts.html
 ```
 ```
-src/processing
+categories.html
 ```
 ```
-src/widget
-```
-```
-src/decorators
-```
-```
-src/reader
-```
-```
-src/utils
-```
-```
-src/external_api
-```
-```
-src/bank_operantions
+category_1.html
 ```
 ### **Тестирование:**
 Протестировать модули можно через команды:
