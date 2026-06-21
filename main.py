@@ -1,4 +1,4 @@
-
+import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import time
 
@@ -34,6 +34,22 @@ class MyServer(BaseHTTPRequestHandler):
                 html_content = file.read()
             self.end_headers()
             self.wfile.write(bytes(html_content, 'utf-8'))
+        except Exception as e:
+            self.send_error(500, message=f"Internal Server Error: {str(e)}")
+    def do_POST(self):
+        content_length = int(self.headers.get('Content-Length', 0))
+        raw_body = self.rfile.read(content_length)
+        try:
+            data = json.loads(raw_body.decode('utf-8'))
+            self.send_response(200)
+            response_data = {"status": "success", "received": data}
+            self.send_header('Content-Type', 'application/json')
+
+            response_bytes = json.dumps(response_data).encode('utf-8')
+            self.send_header('Content-Length', str(len(response_bytes)))
+            self.end_headers()
+            self.wfile.write(response_bytes)
+            print(f"Incoming POST request: {data}")
         except Exception as e:
             self.send_error(500, message=f"Internal Server Error: {str(e)}")
 
